@@ -2,10 +2,10 @@
 __pycache__/
 *.py[cod]
 
-# SQLite Database
+# SQLite
+instance/
 *.db
 *.sqlite3
-instance/*.db
 
 # Virtual Environment
 venv/
