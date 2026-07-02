@@ -1,11 +1,11 @@
 # Python
 __pycache__/
 *.py[cod]
-*.sqlite3
-*.db
 
-# Flask
-instance/
+# SQLite Database
+*.db
+*.sqlite3
+instance/*.db
 
 # Virtual Environment
 venv/
