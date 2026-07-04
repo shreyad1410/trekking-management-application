@@ -11,10 +11,9 @@ class User(db.Model):
     ROLE_TREKKER = "trekker"
 
     # Status Constants
-    STATUS_ACTIVE = "active"
     STATUS_PENDING = "pending"
-    STATUS_APPROVED = "approved"
-    STATUS_BLACKLISTED = "blacklisted"
+    STATUS_ACTIVE = "active"
+    STATUS_INACTIVE = "inactive"
 
     # Columns
     user_id = db.Column(db.Integer, primary_key=True)

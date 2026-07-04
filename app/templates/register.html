@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block content %}
+
+<h2>Register</h2>
+
+<p>Please choose how you want to register.</p>
+
+<div>
+    <a href="{{ url_for('auth.register_user') }}">
+        <button>Register as Trekker</button>
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('auth.register_staff') }}">
+        <button>Register as Trek Staff</button>
+    </a>
+</div>
+
+{% endblock %}
