@@ -2,17 +2,24 @@
 __pycache__/
 *.py[cod]
 
-# SQLite
+# Flask
 instance/
+
+# SQLite Database
 *.db
 *.sqlite3
 
 # Virtual Environment
 venv/
-.env/
+.venv/
+.env
 
 # VS Code
 .vscode/
 
 # macOS
 .DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
