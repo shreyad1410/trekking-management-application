@@ -22,7 +22,7 @@ def home():
 
 @auth_bp.route("/register")
 def register():
-    return render_template("register.html")
+    return render_template("auth/register.html")
 
 @auth_bp.route("/register/user", methods=["GET", "POST"])
 def register_user():
@@ -64,7 +64,7 @@ def register_user():
 
         return redirect(url_for("auth.home"))
 
-    return render_template("register_user.html")
+    return render_template("auth/register_user.html")
 
 
 @auth_bp.route("/register/staff", methods=["GET", "POST"])
@@ -75,8 +75,9 @@ def register_staff():
         full_name = request.form["full_name"]
         email = request.form["email"]
         phone = request.form["phone"]
-        experience = request.form["experience"]
-        specialization = request.form["specialization"]
+        experience_years = request.form["experience_years"]
+        emergency_contact = request.form["emergency_contact"]
+        bio = request.form["bio"]
         password = request.form["password"]
         confirm_password = request.form["confirm_password"]
 
@@ -103,14 +104,14 @@ def register_staff():
         )
 
         db.session.add(new_staff)
-        db.session.commit()
+        db.session.flush()   
+        
 
-        # Create staff profile
         profile = StaffProfile(
             user_id=new_staff.user_id,
-            experience=experience,
-            specialization=specialization,
-            contact=phone
+            experience_years=int(experience_years),
+            emergency_contact=emergency_contact,
+            bio=bio
         )
 
         db.session.add(profile)
@@ -120,7 +121,7 @@ def register_staff():
 
         return redirect(url_for("auth.home"))
 
-    return render_template("register_staff.html")
+    return render_template("auth/register_staff.html")
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
@@ -159,15 +160,15 @@ def login():
         # Redirect by role
 
         if user.role == User.ROLE_ADMIN:
-            return redirect(url_for("admin.admin_dashboard"))
+            return redirect(url_for("admin_dashboard.admin_dashboard"))
 
         elif user.role == User.ROLE_STAFF:
-            return redirect(url_for("staff.staff_dashboard"))
+            return redirect(url_for("admin_staff.admin_staff_dashboard"))
 
         else:
             return redirect(url_for("user.user_dashboard"))
 
-    return render_template("login.html")
+    return render_template("auth/login.html")
 
 
 @auth_bp.route("/logout")

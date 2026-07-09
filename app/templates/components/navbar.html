@@ -1,0 +1,85 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="{{ url_for('auth.home') }}">
+
+            Trekking Management
+
+        </a>
+
+        <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                {% if session.get("user_id") %}
+
+                    {% if session["role"]=="admin" %}
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="{{ url_for('admin_dashboard.admin_dashboard') }}">
+
+                            Dashboard
+
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="{{ url_for('auth.logout') }}">
+
+                            Logout
+
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="{{ url_for('auth.login') }}">
+
+                            Login
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link"
+                           href="{{ url_for('auth.register') }}">
+
+                            Register
+
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>

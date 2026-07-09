@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-lg-3 col-xl-2 mb-4">
+
+        {% include "components/sidebar.html" %}
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-9 col-xl-10">
+
+        {% block dashboard_content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+{% endblock %}

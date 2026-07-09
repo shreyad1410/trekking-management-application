@@ -1,0 +1,39 @@
+<div class="list-group shadow-sm">
+
+    {% if session["role"] == "admin" %}
+
+        <a href="{{ url_for('admin_dashboard.admin_dashboard') }}"
+           class="list-group-item list-group-item-action">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_staff.manage_staff') }}"
+           class="list-group-item list-group-item-action">
+            Manage Staff
+        </a>
+
+        <a href="{{ url_for('admin_treks.manage_treks') }}"
+           class="list-group-item list-group-item-action">
+            Manage Treks
+        </a>
+
+        <a href="{{ url_for('admin_users.manage_users') }}"
+           class="list-group-item list-group-item-action">
+            Manage Users
+        </a>
+
+    {% elif session["role"] == "staff" %}
+
+        <a href="#">
+            Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="#">
+            Dashboard
+        </a>
+
+    {% endif %}
+
+</div>

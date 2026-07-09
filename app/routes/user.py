@@ -1,4 +1,4 @@
-from flask import Blueprint
+from flask import Blueprint, render_template
 from app.models.user import User
 from app.utils.auth import login_required, role_required
 
@@ -9,4 +9,4 @@ user_bp = Blueprint("user", __name__)
 @login_required
 @role_required(User.ROLE_TREKKER)
 def user_dashboard():
-    return "<h2>User Dashboard</h2>"
+    return render_template("user/dashboard.html")

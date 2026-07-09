@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Staff Registration
+{% endblock %}
+
+{% block content %}
+
+<h2>Staff Registration</h2>
+
+<form method="POST">
+
+    <label for="full_name">Full Name</label><br>
+    <input type="text" id="full_name" name="full_name" required><br><br>
+
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="phone">Phone Number</label><br>
+    <input type="text" id="phone" name="phone" required><br><br>
+
+    <label for="experience_years">Experience (Years)</label><br>
+    <input type="number" id="experience_years" name="experience_years" min="0" value="0" required><br><br>
+
+    <label for="emergency_contact">Emergency Contact</label><br>
+    <input type="text" id="emergency_contact" name="emergency_contact" required><br><br>
+
+    <label for="bio">Bio</label><br>
+    <textarea id="bio" name="bio" rows="4" cols="40"
+        placeholder="Tell us about your trekking experience..."></textarea><br><br>
+
+    <label for="password">Password</label><br>
+    <input type="password" id="password" name="password" required><br><br>
+
+    <label for="confirm_password">Confirm Password</label><br>
+    <input type="password" id="confirm_password" name="confirm_password" required><br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+{% endblock %}

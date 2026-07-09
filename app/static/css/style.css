@@ -1,13 +1,56 @@
-body{
+/* General */
+body {
     font-family: Arial, Helvetica, sans-serif;
-    margin:40px;
+    background-color: #f8f9fa;
 }
 
-nav a{
-    margin-right:20px;
-    text-decoration:none;
+/* Navbar */
+.navbar-brand {
+    font-weight: bold;
 }
 
-h1{
-    color:darkgreen;
+/* Headings */
+h1,
+h2,
+h3 {
+    color: darkgreen;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Tables */
+.table {
+    background-color: white;
+}
+
+/* Forms */
+form {
+    max-width: 600px;
+}
+
+/* Flash messages */
+.alert {
+    border-radius: 8px;
+}
+
+.card h2{
+    font-size: 2.3rem;
+    font-weight: bold;
+}
+
+.card-title{
+    color:#555;
+}
+
+.list-group-item{
+    font-size:1.05rem;
+}
+
+.list-group-item:hover{
+    background:#198754;
+    color:white;
 }

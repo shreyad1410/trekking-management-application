@@ -1,0 +1,202 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+Manage Treks
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Manage Treks</h2>
+
+    <a href="{{ url_for('admin_treks.create_trek') }}"
+       class="btn btn-success">
+
+        + Add Trek
+
+    </a>
+
+</div>
+
+{% if treks %}
+
+<form method="GET" class="mb-4">
+
+    <div class="row align-items-end">
+
+        <div class="col-md-6">
+
+            <label class="form-label">
+                Search Trek
+            </label>
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by trek name or location..."
+                value="{{ search }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+                Search
+            </button>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <a href="{{ url_for('admin_treks.manage_treks') }}"
+               class="btn btn-secondary w-100">
+                Reset
+            </a>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-hover align-middle">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Location</th>
+
+            <th>Difficulty</th>
+
+            <th>Duration</th>
+
+            <th>Slots</th>
+
+            <th>Status</th>
+
+            <th>Staff</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+        {% if treks %}
+        {% for trek in treks %}
+
+            <tr>
+
+                <td>{{ trek.trek_name }}</td>
+
+                <td>{{ trek.location }}</td>
+
+                <td>{{ trek.difficulty.title() }}</td>
+
+                <td>{{ trek.duration }} Days</td>
+
+                <td>{{ trek.available_slots }}/{{ trek.total_slots }}</td>
+
+                <td>
+                    {% if trek.status == Trek.STATUS_OPEN %}
+
+                    <span class="badge bg-success">
+                        Open
+                    </span>
+
+                    {% elif trek.status == Trek.STATUS_CLOSED %}
+
+                    <span class="badge bg-danger">
+                        Closed
+                    </span>
+
+                    {% elif trek.status == Trek.STATUS_COMPLETED %}
+
+                    <span class="badge bg-primary">
+                        Completed
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-secondary">
+                        Pending
+                    </span>
+
+                    {% endif %}
+                </td>
+                    
+
+                <td>
+
+                    {% if trek.assigned_staff %}
+
+                        {{ trek.assigned_staff.full_name }}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{{ url_for('admin_treks.edit_trek', trek_id=trek.trek_id) }}"
+                    class="btn btn-sm btn-warning">
+
+                        Edit
+
+                    </a>
+
+                    <form
+                        action="{{ url_for('admin_treks.delete_trek', trek_id=trek.trek_id) }}"
+                        method="POST"
+                        style="display:inline;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('Delete this trek?');">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="8" class="text-center text-muted py-4">
+                    No treks found.
+                </td>
+            </tr>
+        {% endif %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No treks have been added yet.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

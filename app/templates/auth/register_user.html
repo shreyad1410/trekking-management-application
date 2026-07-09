@@ -1,12 +1,12 @@
-{% extends "base.html" %}
+{% extends "layouts/base.html" %}
 
 {% block title %}
-Staff Registration
+Trekker Registration
 {% endblock %}
 
 {% block content %}
 
-<h2>Trek Staff Registration</h2>
+<h2>Trekker Registration</h2>
 
 <form method="POST">
 
@@ -18,12 +18,6 @@ Staff Registration
 
     <label>Phone</label><br>
     <input type="text" name="phone" required><br><br>
-
-    <label>Experience (Years)</label><br>
-    <input type="number" name="experience" min="0" required><br><br>
-
-    <label>Specialization</label><br>
-    <input type="text" name="specialization" required><br><br>
 
     <label>Password</label><br>
     <input type="password" name="password" required><br><br>

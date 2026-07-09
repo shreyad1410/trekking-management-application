@@ -1,0 +1,58 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<p class="text-muted">
+    Welcome, <strong>{{ session["name"] }}</strong>!
+</p>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-3">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <h5 class="card-title">Trekkers</h5>
+                <h2>{{ total_trekkers }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h5 class="card-title">Staff</h5>
+                <h2>{{ total_staff }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Pending Staff</h5>
+                <h2>{{ pending_staff }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center border-danger">
+            <div class="card-body">
+                <h5 class="card-title">Treks</h5>
+                <h2>{{ total_treks }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+
+{% endblock %}
