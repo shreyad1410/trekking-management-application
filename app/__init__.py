@@ -14,7 +14,6 @@ from app.routes.staff_dashboard import staff_dashboard_bp
 from app.routes.staff_treks import staff_treks_bp
 from app.routes.staff import staff_bp
 
-
 def create_app():
     app = Flask(__name__)
 

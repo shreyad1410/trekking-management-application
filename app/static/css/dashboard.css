@@ -1,33 +1,148 @@
-.list-group {
+/* ===== Dashboard Background ===== */
 
-    border-radius: 12px;
+body{
+    background:#f4f7f9;
+}
 
-    overflow: hidden;
+
+/* ===== Sidebar ===== */
+
+.list-group{
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
 
 }
 
-.list-group-item {
-
-    border: none;
-
-    padding: 14px 18px;
-
-    font-weight: 500;
-
-}
-
-.list-group-item:hover {
-
-    background-color: #2E7D32;
-
-    color: white;
+.list-group-item{
+    border:none;
+    padding:15px 20px;
+    font-size:15px;
+    font-weight:500;
+    color:#374151;
+    transition:all .25s ease;
 
 }
 
-.list-group-item.active {
+.list-group-item:hover{
+    background:#2E7D32;
+    color:white;
+    padding-left:28px;
 
-    background-color: #2E7D32;
+}
 
-    border-color: #2E7D32;
+.list-group-item.active{
+    background:#2E7D32;
+    color:white;
+    font-weight:600;
+}
 
+
+/* ===== Cards ===== */
+
+.card{
+    border:none;
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(0,0,0,.12);
+
+}
+
+.card-header{
+    border-radius:16px 16px 0 0 !important;
+    font-weight:600;
+}
+
+
+/* ===== Buttons ===== */
+
+.btn{
+    border-radius:10px;
+    font-weight:500;
+}
+
+.btn-success{
+    background:#2E7D32;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#1B5E20;
+}
+
+.btn-primary{
+    border:none;
+}
+
+
+/* ===== Tables ===== */
+
+.table{
+    vertical-align:middle;
+}
+
+.table thead{
+    background:#f1f5f9;
+}
+
+.table thead th{
+    border:none;
+    color:#374151;
+    font-weight:600;
+}
+
+.table tbody tr{
+    transition:.2s;
+}
+
+.table tbody tr:hover{
+    background:#f8fafc;
+}
+
+
+/* ===== Badges ===== */
+
+.badge{
+    padding:8px 12px;
+    font-size:12px;
+    border-radius:50px;
+}
+
+
+/* ===== Forms ===== */
+
+.form-control,
+
+.form-select{
+    border-radius:10px;
+    border:1px solid #dcdcdc;
+}
+
+.form-control:focus,
+
+.form-select:focus{
+    border-color:#2E7D32;
+    box-shadow:0 0 0 .2rem rgba(46,125,50,.15);
+}
+
+
+/* ===== Page Headings ===== */
+
+h2,h3,h4{
+    font-weight:700;
+    color:#1f2937;
+}
+
+
+/* ===== Alerts ===== */
+
+.alert{
+    border:none;
+    border-radius:12px;
 }

@@ -1,0 +1,22 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#b5f6bfbc;
+}
+
+.hero{
+    padding:80px 0;
+}
+
+.hero img{
+    max-height:450px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.navbar-brand{
+    font-size:1.5rem;
+}
+
+.btn{
+    border-radius:10px;
+}

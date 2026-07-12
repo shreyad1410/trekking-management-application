@@ -12,47 +12,200 @@ Admin Dashboard
     Welcome, <strong>{{ session["name"] }}</strong>!
 </p>
 
+<!-- Statistics Cards -->
+
 <div class="row g-4 mt-2">
 
-    <div class="col-md-3">
-        <div class="card text-center border-primary">
+    <div class="col-md-4">
+
+        <div class="card text-center border-primary shadow-sm">
+
             <div class="card-body">
+
                 <h5 class="card-title">Trekkers</h5>
+
                 <h2>{{ total_trekkers }}</h2>
+
             </div>
+
         </div>
+
     </div>
 
-    <div class="col-md-3">
-        <div class="card text-center border-success">
+    <div class="col-md-4">
+
+        <div class="card text-center border-success shadow-sm">
+
             <div class="card-body">
+
                 <h5 class="card-title">Staff</h5>
+
                 <h2>{{ total_staff }}</h2>
+
             </div>
+
         </div>
+
     </div>
 
-    <div class="col-md-3">
-        <div class="card text-center border-warning">
+    <div class="col-md-4">
+
+        <div class="card text-center border-warning shadow-sm">
+
             <div class="card-body">
+
                 <h5 class="card-title">Pending Staff</h5>
+
                 <h2>{{ pending_staff }}</h2>
+
             </div>
+
         </div>
+
     </div>
 
-    <div class="col-md-3">
-        <div class="card text-center border-danger">
+</div>
+
+<div class="row g-4 mt-3 justify-content-center">
+
+    <div class="col-md-4">
+
+        <div class="card text-center border-danger shadow-sm">
+
             <div class="card-body">
+
                 <h5 class="card-title">Treks</h5>
+
                 <h2>{{ total_treks }}</h2>
+
             </div>
+
         </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card text-center border-info shadow-sm">
+
+            <div class="card-body">
+
+                <h5 class="card-title">Bookings</h5>
+
+                <h2>{{ total_bookings }}</h2>
+
+            </div>
+
+        </div>
+
     </div>
 
 </div>
 
 <hr class="my-5">
 
+<!-- Recent Treks -->
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+
+            Recent Treks
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Location</th>
+
+                    <th>Start Date</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if recent_treks %}
+
+                {% for trek in recent_treks %}
+
+                <tr>
+
+                    <td>{{ trek.trek_name }}</td>
+
+                    <td>{{ trek.location }}</td>
+
+                    <td>{{ trek.start_date.strftime("%d %b %Y") }}</td>
+
+                    <td>
+
+                        {% if trek.status == Trek.STATUS_OPEN %}
+
+                            <span class="badge bg-success">
+                                Open
+                            </span>
+
+                        {% elif trek.status == Trek.STATUS_CLOSED %}
+
+                            <span class="badge bg-danger">
+                                Closed
+                            </span>
+
+                        {% elif trek.status == Trek.STATUS_COMPLETED %}
+
+                            <span class="badge bg-primary">
+                                Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center text-muted">
+
+                        No treks available.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 {% endblock %}

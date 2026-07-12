@@ -1,4 +1,4 @@
-# Trekking Management Application
+# TrekEase | Trekking Management Application
 
 A role-based web application built using Flask, SQLite, Jinja2, HTML, CSS, and Bootstrap for managing trekking activities.
 

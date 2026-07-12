@@ -1,35 +1,104 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-3">
 
     <div class="container">
 
-        <a class="navbar-brand fw-bold"
+        <a class="navbar-brand fw-bold fs-3"
            href="{{ url_for('auth.home') }}">
 
-            Trekking Management
+             TrekEase
 
         </a>
 
-        <button class="navbar-toggler"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbar">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
 
             <span class="navbar-toggler-icon"></span>
 
         </button>
 
         <div class="collapse navbar-collapse"
-             id="navbar">
+             id="navbarNav">
 
-            <ul class="navbar-nav ms-auto">
+            {% if not session.get("user_id") %}
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('auth.home') }}">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#about">
+
+                        About
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#features">
+
+                        Features
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#contact">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            {% endif %}
+
+            <ul class="navbar-nav ms-auto align-items-center">
 
                 {% if session.get("user_id") %}
 
-                    {% if session["role"]=="admin" %}
+                    <li class="nav-item me-3">
+
+                        <span class="text-white">
+
+                            Welcome,
+                            <strong>{{ session["name"] }}</strong>
+
+                        </span>
+
+                    </li>
 
                     <li class="nav-item">
 
-                        <a class="nav-link"
-                           href="{{ url_for('admin_dashboard.admin_dashboard') }}">
+                        <a class="btn btn-light text-success me-2"
+                           href="{% if session['role']=='admin' %}
+                                    {{ url_for('admin_dashboard.admin_dashboard') }}
+                                {% elif session['role']=='staff' %}
+                                    {{ url_for('staff_dashboard.dashboard') }}
+                                {% else %}
+                                    {{ url_for('user.user_dashboard') }}
+                                {% endif %}">
 
                             Dashboard
 
@@ -37,11 +106,9 @@
 
                     </li>
 
-                    {% endif %}
-
                     <li class="nav-item">
 
-                        <a class="nav-link"
+                        <a class="btn btn-outline-light"
                            href="{{ url_for('auth.logout') }}">
 
                             Logout
@@ -52,9 +119,9 @@
 
                 {% else %}
 
-                    <li class="nav-item">
+                    <li class="nav-item me-2">
 
-                        <a class="nav-link"
+                        <a class="btn btn-outline-light"
                            href="{{ url_for('auth.login') }}">
 
                             Login
@@ -65,7 +132,7 @@
 
                     <li class="nav-item">
 
-                        <a class="nav-link"
+                        <a class="btn btn-light text-success"
                            href="{{ url_for('auth.register') }}">
 
                             Register
