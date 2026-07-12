@@ -1,13 +1,77 @@
-{% extends "layouts/base.html" %}
+{% extends "layouts/dashboard_base.html" %}
 
 {% block title %}
 Staff Dashboard
 {% endblock %}
 
-{% block content %}
+{% block dashboard_content %}
 
-<h2>Staff Dashboard</h2>
+<h3 class="mb-4">
+    My Dashboard
+</h3>
 
-<p>Welcome, {{ session["name"] }}!</p>
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100 border-success">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted mb-3">
+                    Assigned Treks
+                </h6>
+
+                <h2 class="text-success mb-0">
+                    {{ total_treks }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100 border-primary">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted mb-3">
+                    Registered Participants
+                </h6>
+
+                <h2 class="text-primary mb-0">
+                    {{ total_participants }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100 border-warning">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted mb-3">
+                    Open Treks
+                </h6>
+
+                <h2 class="text-warning mb-0">
+                    {{ open_treks }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

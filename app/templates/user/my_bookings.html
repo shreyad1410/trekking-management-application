@@ -1,0 +1,146 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+My Bookings
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-success text-white">
+
+        <h4 class="mb-0">
+            My Bookings
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>Trek</th>
+                    <th>Location</th>
+                    <th>Booking Date</th>
+                    <th>Booking Status</th>
+                    <th>Trek Status</th>
+                    <th class="text-center">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if bookings %}
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>{{ booking.trek.trek_name }}</td>
+
+                    <td>{{ booking.trek.location }}</td>
+
+                    <td>
+                        {{ booking.booking_date.strftime("%d %b %Y") }}
+                    </td>
+
+                    <td>
+
+                        {% if booking.status == Booking.STATUS_BOOKED %}
+
+                            <span class="badge bg-success">
+                                Booked
+                            </span>
+
+                        {% elif booking.status == Booking.STATUS_CANCELLED %}
+
+                            <span class="badge bg-danger">
+                                Cancelled
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-primary">
+                                Completed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if booking.trek.status == Trek.STATUS_OPEN %}
+
+                            <span class="badge bg-success">
+                                Open
+                            </span>
+
+                        {% elif booking.trek.status == Trek.STATUS_CLOSED %}
+
+                            <span class="badge bg-danger">
+                                Closed
+                            </span>
+
+                        {% elif booking.trek.status == Trek.STATUS_COMPLETED %}
+
+                            <span class="badge bg-primary">
+                                Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <a href="{{ url_for('user_booking.booking_details', booking_id=booking.booking_id) }}"
+                            class="btn btn-primary btn-sm">
+
+                            View Details
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="6"
+                        class="text-center text-muted">
+
+                        No bookings yet.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

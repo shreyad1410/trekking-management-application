@@ -163,7 +163,7 @@ def login():
             return redirect(url_for("admin_dashboard.admin_dashboard"))
 
         elif user.role == User.ROLE_STAFF:
-            return redirect(url_for("admin_staff.admin_staff_dashboard"))
+            return redirect(url_for("staff_dashboard.dashboard"))
 
         else:
             return redirect(url_for("user.user_dashboard"))

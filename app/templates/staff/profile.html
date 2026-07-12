@@ -1,0 +1,113 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4 class="mb-0">
+            My Profile
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    class="form-control"
+                    value="{{ staff.full_name }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    value="{{ staff.email }}"
+                    readonly
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Phone Number
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-control"
+                    value="{{ staff.phone }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Role
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    value="{{ staff.role.title() }}"
+                    readonly
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Account Status
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    value="{{ staff.status.title() }}"
+                    readonly
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

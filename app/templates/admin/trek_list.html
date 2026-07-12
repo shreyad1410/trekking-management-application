@@ -84,6 +84,8 @@ Manage Treks
 
             <th>Actions</th>
 
+            <th>Booking</th>
+
         </tr>
 
     </thead>
@@ -156,24 +158,41 @@ Manage Treks
 
                     </a>
 
-                    <form
-                        action="{{ url_for('admin_treks.delete_trek', trek_id=trek.trek_id) }}"
+                    <form action="{{ url_for('admin_treks.delete_trek', trek_id=trek.trek_id) }}"
                         method="POST"
-                        style="display:inline;">
+                        class="d-inline">
 
                         <button
-                            type="submit"
                             class="btn btn-danger btn-sm"
-                            onclick="return confirm('Delete this trek?');">
-
+                            onclick="return confirm('Delete this trek?')">
                             Delete
-
                         </button>
 
                     </form>
-
                 </td>
 
+                <td>
+
+                    {% if trek.trek_id in booked_treks %}
+
+                        <span class="badge bg-primary">
+
+                            Already Booked
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-success">
+
+                            Available
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+                
             </tr>
 
         {% endfor %}

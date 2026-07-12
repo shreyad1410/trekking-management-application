@@ -1,0 +1,185 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+Booking Details
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4 class="mb-0">
+
+            Booking Details
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <img src="https://placehold.co/500x300?text={{ booking.trek.trek_name }}"
+                     class="img-fluid rounded">
+
+            </div>
+
+            <div class="col-md-8">
+
+                <table class="table table-borderless">
+
+                    <tr>
+
+                        <th>Trek</th>
+
+                        <td>{{ booking.trek.trek_name }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Location</th>
+
+                        <td>{{ booking.trek.location }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Difficulty</th>
+
+                        <td>{{ booking.trek.difficulty.title() }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Duration</th>
+
+                        <td>{{ booking.trek.duration }} Days</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Start Date</th>
+
+                        <td>{{ booking.trek.start_date.strftime("%d %b %Y") }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>End Date</th>
+
+                        <td>{{ booking.trek.end_date.strftime("%d %b %Y") }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Booking Date</th>
+
+                        <td>{{ booking.booking_date.strftime("%d %b %Y") }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Booking Status</th>
+
+                        <td>
+
+                            {% if booking.status == Booking.STATUS_BOOKED %}
+
+                                <span class="badge bg-success">
+
+                                    Booked
+
+                                </span>
+
+                            {% elif booking.status == Booking.STATUS_CANCELLED %}
+
+                                <span class="badge bg-danger">
+
+                                    Cancelled
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-primary">
+
+                                    Completed
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th>Trek Status</th>
+
+                        <td>
+
+                            {% if booking.trek.status == Trek.STATUS_OPEN %}
+
+                                <span class="badge bg-success">
+
+                                    Open
+
+                                </span>
+
+                            {% elif booking.trek.status == Trek.STATUS_CLOSED %}
+
+                                <span class="badge bg-danger">
+
+                                    Closed
+
+                                </span>
+
+                            {% elif booking.trek.status == Trek.STATUS_COMPLETED %}
+
+                                <span class="badge bg-primary">
+
+                                    Completed
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <a href="{{ url_for('user_booking.my_bookings') }}"
+               class="btn btn-secondary">
+
+                ← Back to My Bookings
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -24,15 +24,50 @@
 
     {% elif session["role"] == "staff" %}
 
-        <a href="#">
+
+            <a href="{{ url_for('staff_dashboard.dashboard') }}"
+            class="list-group-item list-group-item-action">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('staff_treks.assigned_treks') }}"
+                class="list-group-item list-group-item-action">
+                Assigned Treks
+            </a>
+
+            <a href="{{ url_for('staff.profile') }}"
+                class="list-group-item list-group-item-action">
+                Profile
+            </a>
+
+
+     {% else %}
+
+        <a href="{{ url_for('user.user_dashboard') }}"
+            class="list-group-item list-group-item-action">
             Dashboard
         </a>
 
-    {% else %}
-
-        <a href="#">
-            Dashboard
+        <a href="{{ url_for('user_treks.browse_treks') }}"
+            class="list-group-item list-group-item-action">
+            Browse Treks
         </a>
+
+        <a href="{{ url_for('user_booking.my_bookings') }}"
+            class="list-group-item list-group-item-action">
+            My Bookings
+        </a>
+
+        <a href="{{ url_for('user_booking.history') }}"
+            class="list-group-item list-group-item-action">
+            History
+        </a>
+
+        <a href="{{ url_for('user.profile') }}"
+                class="list-group-item list-group-item-action">
+                Profile
+        </a>
+
 
     {% endif %}
 

@@ -20,6 +20,11 @@ def manage_treks():
 
     search = request.args.get("search", "").strip()
 
+    status = request.args.get("status", "")
+
+    difficulty = request.args.get("difficulty", "")
+
+
     query = Trek.query
 
     if search:

@@ -1,0 +1,97 @@
+{% extends "layouts/dashboard_base.html" %}
+
+{% block title %}
+History
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-success text-white">
+
+        <h4>Trekking History</h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>Trek</th>
+                    <th>Dates</th>
+                    <th>Completed On</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if bookings %}
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>{{ booking.trek.trek_name }}</td>
+
+                    <td>
+
+                        {{ booking.trek.start_date.strftime("%d %b %Y") }}
+                        <br>
+
+                        to
+
+                        {{ booking.trek.end_date.strftime("%d %b %Y") }}
+
+                    </td>
+
+                    <td>
+
+                        {{ booking.trek.end_date.strftime("%d %b %Y") }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            Completed
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+
+                        No completed treks.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

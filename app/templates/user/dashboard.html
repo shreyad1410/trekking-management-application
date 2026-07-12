@@ -1,13 +1,33 @@
-{% extends "layouts/base.html" %}
+{% extends "layouts/dashboard_base.html" %}
 
 {% block title %}
 User Dashboard
 {% endblock %}
 
-{% block content %}
+{% block dashboard_content %}
 
-<h2>Trekker Dashboard</h2>
+<div class="card shadow-sm">
 
-<p>Welcome, {{ session["name"] }}!</p>
+    <div class="card-header bg-success text-white">
+
+        <h4 class="mb-0">
+            User Dashboard
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5>
+            Welcome, {{ session["name"] }}
+        </h5>
+
+        <p>
+            Browse available treks and manage your bookings.
+        </p>
+
+    </div>
+
+</div>
 
 {% endblock %}
